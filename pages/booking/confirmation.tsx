@@ -45,8 +45,8 @@ export default function BookingConfirmationPage() {
     if (!router.isReady) return;
     const reference = router.query.reference;
     if (typeof reference !== 'string') {
-      setState({ kind: 'not-found' });
-      return;
+      const timer = window.setTimeout(() => setState({ kind: 'not-found' }), 0);
+      return () => window.clearTimeout(timer);
     }
 
     let cancelled = false;

@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import {
   calculateQuote,
@@ -41,12 +41,10 @@ const ReservationCard: React.FC<ReservationCardProps> = ({
 
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
-  const [today, setToday] = useState('');
+  const [today] = useState(todayISO);
   const [showErrors, setShowErrors] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  useEffect(() => setToday(todayISO()), []);
 
   const nights = checkIn && checkOut ? countNights(checkIn, checkOut) : null;
 

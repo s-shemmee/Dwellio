@@ -53,7 +53,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    fetchProperties();
+    void Promise.resolve().then(fetchProperties);
   }, [fetchProperties]);
 
   const filteredProperties = properties.filter(property => {

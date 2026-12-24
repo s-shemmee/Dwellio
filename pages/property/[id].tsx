@@ -54,12 +54,12 @@ export default function PropertyDetailPage() {
 
     const id = router.query.id;
     if (typeof id !== 'string' || !id) {
-      setState({ status: 'not-found' });
-      return;
+      const timer = window.setTimeout(() => setState({ status: 'not-found' }), 0);
+      return () => window.clearTimeout(timer);
     }
 
     const controller = new AbortController();
-    setState({ status: 'loading' });
+    const timer = window.setTimeout(() => setState({ status: 'loading' }), 0);
 
     axios
       .get<PropertyProps>(`/api/properties/${encodeURIComponent(id)}`, {
@@ -76,7 +76,10 @@ export default function PropertyDetailPage() {
         }
       });
 
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [router.isReady, router.query.id, reloadKey]);
 
   if (state.status === 'loading') {
